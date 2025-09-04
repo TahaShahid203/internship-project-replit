@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({ 
-  apiKey: process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "" 
+  apiKey: process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "AIzaSyDUbV34I6aIa_3LtZ_LbEsmY1ly9iaJA7M" 
 });
 
 export interface ProcessingInstruction {

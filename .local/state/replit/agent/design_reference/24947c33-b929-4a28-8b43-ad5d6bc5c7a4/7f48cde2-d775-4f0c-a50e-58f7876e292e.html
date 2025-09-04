@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PDF Editor - Intelligent Document Processing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                }
+            }
+        }
+    };
+    </script>
+    <style>
+        :root {
+            --background: hsl(210 40% 98%);
+            --foreground: hsl(222 47% 11%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222 47% 11%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222 47% 11%);
+            --primary: hsl(221 83% 53%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(215 25% 27%);
+            --secondary-foreground: hsl(210 40% 98%);
+            --muted: hsl(215 25% 92%);
+            --muted-foreground: hsl(215 25% 45%);
+            --accent: hsl(142 71% 45%);
+            --accent-foreground: hsl(210 40% 98%);
+            --destructive: hsl(0 84% 60%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(215 25% 88%);
+            --input: hsl(215 25% 88%);
+            --ring: hsl(221 83% 53%);
+            --radius: 0.5rem;
+            --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-background text-foreground font-sans antialiased">
+    <!-- @COMPONENT: Header -->
+    <header class="bg-card border-b border-border">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary text-primary-foreground rounded-lg flex items-center justify-center">
+                        <i class="fas fa-file-pdf text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-semibold text-foreground">AI PDF Editor</h1>
+                        <p class="text-sm text-muted-foreground">Intelligent Document Processing</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-muted-foreground hover:text-foreground transition-colors">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                    <button class="text-muted-foreground hover:text-foreground transition-colors">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <main class="max-w-4xl mx-auto px-6 py-8">
+        <!-- @COMPONENT: IntroSection -->
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-semibold text-foreground mb-4">Transform Your PDFs with AI</h2>
+            <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Upload your PDF document and use natural language to make intelligent edits. 
+                Replace text, modify headings, highlight content, and more—all while preserving your document's formatting.
+            </p>
+        </div>
+        <!-- @END_COMPONENT: IntroSection -->
+
+        <!-- @COMPONENT: FileUploadSection -->
+        <div class="bg-card rounded-lg border border-border p-8 mb-8 shadow-sm">
+            <h3 class="text-xl font-medium text-foreground mb-6 flex items-center">
+                <i class="fas fa-upload text-primary mr-3"></i>
+                Upload PDF Document
+            </h3>
+            
+            <!-- Upload Area -->
+            <div class="border-2 border-dashed border-border rounded-lg p-12 text-center hover:border-primary hover:bg-muted/50 transition-all cursor-pointer" data-implementation="Implement drag-and-drop file upload functionality">
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-muted rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-cloud-upload-alt text-2xl text-muted-foreground"></i>
+                    </div>
+                    <h4 class="text-lg font-medium text-foreground mb-2">Drop your PDF here or click to browse</h4>
+                    <p class="text-muted-foreground mb-4">Supports PDF files up to 10MB</p>
+                    <button class="bg-primary text-primary-foreground px-6 py-2 rounded-md hover:bg-primary/90 transition-colors font-medium">
+                        Choose File
+                    </button>
+                    <input type="file" class="hidden" accept=".pdf" data-implementation="File input for PDF upload">
+                </div>
+            </div>
+
+            <!-- File Status -->
+            <div class="mt-4 hidden" data-state="fileUploaded">
+                <div class="flex items-center justify-between bg-muted rounded-md p-4">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-file-pdf text-destructive text-xl"></i>
+                        <div>
+                            <p class="font-medium text-foreground" data-bind="fileName">research-paper.pdf</p>
+                            <p class="text-sm text-muted-foreground" data-bind="fileSize">2.4 MB</p>
+                        </div>
+                    </div>
+                    <button class="text-muted-foreground hover:text-foreground transition-colors" data-event="click:removeFile">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: FileUploadSection -->
+
+        <!-- @COMPONENT: PromptSection -->
+        <div class="bg-card rounded-lg border border-border p-8 mb-8 shadow-sm">
+            <h3 class="text-xl font-medium text-foreground mb-6 flex items-center">
+                <i class="fas fa-magic text-primary mr-3"></i>
+                AI Editing Instructions
+            </h3>
+
+            <!-- Prompt Input -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-foreground mb-3">Describe what you want to change:</label>
+                <textarea 
+                    class="w-full h-32 p-4 border border-input rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent bg-background text-foreground placeholder:text-muted-foreground"
+                    placeholder="Example: In the second paragraph, change 'The system is efficient' to 'The system demonstrates high levels of operational efficiency.' Also highlight the sentence about financial projections."
+                    data-implementation="Textarea for user prompt input"
+                ></textarea>
+                <p class="text-sm text-muted-foreground mt-2">Be specific about which sections to modify and how you want them changed.</p>
+            </div>
+
+            <!-- Quick Examples -->
+            <div class="mb-6">
+                <h4 class="text-sm font-medium text-foreground mb-3">Quick Examples:</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- @MAP: examples.map(example => ( -->
+                    <button class="text-left p-3 border border-border rounded-md hover:bg-muted hover:border-primary transition-all text-sm" data-event="click:fillExample">
+                        <div class="flex items-start space-x-2">
+                            <i class="fas fa-lightbulb text-accent mt-0.5 text-xs"></i>
+                            <span class="text-foreground">"Replace 'Chapter 1' with 'Introduction' throughout the document"</span>
+                        </div>
+                    </button>
+                    <button class="text-left p-3 border border-border rounded-md hover:bg-muted hover:border-primary transition-all text-sm" data-event="click:fillExample">
+                        <div class="flex items-start space-x-2">
+                            <i class="fas fa-lightbulb text-accent mt-0.5 text-xs"></i>
+                            <span class="text-foreground">"Highlight all instances of 'important findings' in yellow"</span>
+                        </div>
+                    </button>
+                    <button class="text-left p-3 border border-border rounded-md hover:bg-muted hover:border-primary transition-all text-sm" data-event="click:fillExample">
+                        <div class="flex items-start space-x-2">
+                            <i class="fas fa-lightbulb text-accent mt-0.5 text-xs"></i>
+                            <span class="text-foreground">"Change the conclusion to be more professional and detailed"</span>
+                        </div>
+                    </button>
+                    <button class="text-left p-3 border border-border rounded-md hover:bg-muted hover:border-primary transition-all text-sm" data-event="click:fillExample">
+                        <div class="flex items-start space-x-2">
+                            <i class="fas fa-lightbulb text-accent mt-0.5 text-xs"></i>
+                            <span class="text-foreground">"Rewrite the abstract to avoid AI detection tools"</span>
+                        </div>
+                    </button>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+
+            <!-- Processing Options -->
+            <div class="border border-border rounded-md p-4 mb-6 bg-muted/30">
+                <h4 class="text-sm font-medium text-foreground mb-3 flex items-center">
+                    <i class="fas fa-shield-alt text-accent mr-2"></i>
+                    Humanization Settings
+                </h4>
+                <div class="space-y-3">
+                    <label class="flex items-center space-x-3">
+                        <input type="checkbox" class="rounded border-input" checked data-implementation="Checkbox for humanization option">
+                        <span class="text-sm text-foreground">Apply text humanization to avoid AI detection</span>
+                    </label>
+                    <label class="flex items-center space-x-3">
+                        <input type="checkbox" class="rounded border-input" data-implementation="Checkbox for formatting preservation">
+                        <span class="text-sm text-foreground">Preserve original formatting strictly</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Process Button -->
+            <button class="w-full bg-primary text-primary-foreground py-3 px-6 rounded-md hover:bg-primary/90 transition-colors font-medium text-lg disabled:opacity-50 disabled:cursor-not-allowed" data-event="click:processDocument" data-implementation="Main processing button with loading state">
+                <i class="fas fa-magic mr-2"></i>
+                Process Document with AI
+            </button>
+        </div>
+        <!-- @END_COMPONENT: PromptSection -->
+
+        <!-- @COMPONENT: ProcessingStatus (Hidden by default) -->
+        <div class="bg-card rounded-lg border border-border p-8 mb-8 shadow-sm hidden" data-state="processing">
+            <h3 class="text-xl font-medium text-foreground mb-6 flex items-center">
+                <div class="animate-spin w-5 h-5 border-2 border-primary border-t-transparent rounded-full mr-3"></div>
+                Processing Your Document
+            </h3>
+            
+            <div class="space-y-4">
+                <!-- Progress Steps -->
+                <div class="space-y-3">
+                    <!-- @MAP: processingSteps.map(step => ( -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center text-sm">
+                            <i class="fas fa-check text-xs"></i>
+                        </div>
+                        <span class="text-foreground">Analyzing PDF structure and content</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-6 h-6 rounded-full border-2 border-primary animate-pulse"></div>
+                        <span class="text-foreground">Processing with Gemini AI...</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-6 h-6 rounded-full border-2 border-border"></div>
+                        <span class="text-muted-foreground">Applying changes and humanizing text</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-6 h-6 rounded-full border-2 border-border"></div>
+                        <span class="text-muted-foreground">Generating edited PDF</span>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-muted rounded-full h-2 mt-6">
+                    <div class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 45%" data-bind="progressPercentage"></div>
+                </div>
+                <p class="text-sm text-muted-foreground text-center" data-bind="progressText">Processing with AI... This may take 30-60 seconds</p>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ProcessingStatus -->
+
+        <!-- @COMPONENT: ResultsSection (Hidden by default) -->
+        <div class="bg-card rounded-lg border border-border p-8 mb-8 shadow-sm hidden" data-state="completed">
+            <h3 class="text-xl font-medium text-foreground mb-6 flex items-center">
+                <i class="fas fa-check-circle text-accent mr-3"></i>
+                Document Processing Complete
+            </h3>
+
+            <!-- Changes Summary -->
+            <div class="bg-accent/10 border border-accent/20 rounded-md p-4 mb-6">
+                <h4 class="font-medium text-foreground mb-3">Changes Applied:</h4>
+                <ul class="space-y-2 text-sm">
+                    <!-- @MAP: appliedChanges.map(change => ( -->
+                    <li class="flex items-start space-x-2" data-mock="true">
+                        <i class="fas fa-chevron-right text-accent mt-1 text-xs"></i>
+                        <span class="text-foreground">Replaced "The system is efficient" with "The system demonstrates high levels of operational efficiency" in paragraph 2</span>
+                    </li>
+                    <li class="flex items-start space-x-2" data-mock="true">
+                        <i class="fas fa-chevron-right text-accent mt-1 text-xs"></i>
+                        <span class="text-foreground">Highlighted "financial projections" in yellow on page 3</span>
+                    </li>
+                    <li class="flex items-start space-x-2" data-mock="true">
+                        <i class="fas fa-chevron-right text-accent mt-1 text-xs"></i>
+                        <span class="text-foreground">Applied humanization techniques to 15 sentences</span>
+                    </li>
+                    <!-- @END_MAP )) -->
+                </ul>
+            </div>
+
+            <!-- Download Section -->
+            <div class="flex items-center justify-between bg-muted rounded-md p-4">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-file-pdf text-destructive text-2xl"></i>
+                    <div>
+                        <p class="font-medium text-foreground" data-bind="outputFileName">research-paper-edited.pdf</p>
+                        <p class="text-sm text-muted-foreground">Ready for download</p>
+                    </div>
+                </div>
+                <button class="bg-accent text-accent-foreground px-6 py-2 rounded-md hover:bg-accent/90 transition-colors font-medium" data-event="click:downloadPDF">
+                    <i class="fas fa-download mr-2"></i>
+                    Download PDF
+                </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex space-x-3 mt-6">
+                <button class="flex-1 bg-primary text-primary-foreground py-2 px-4 rounded-md hover:bg-primary/90 transition-colors" data-event="click:processAnother">
+                    <i class="fas fa-plus mr-2"></i>
+                    Process Another Document
+                </button>
+                <button class="bg-secondary text-secondary-foreground py-2 px-4 rounded-md hover:bg-secondary/90 transition-colors" data-event="click:viewPreview">
+                    <i class="fas fa-eye mr-2"></i>
+                    Preview Changes
+                </button>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ResultsSection -->
+
+        <!-- @COMPONENT: FeaturesGrid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="bg-card rounded-lg border border-border p-6 text-center">
+                <div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-edit text-xl"></i>
+                </div>
+                <h4 class="font-medium text-foreground mb-2">Smart Text Replacement</h4>
+                <p class="text-sm text-muted-foreground">Replace specific sentences, paragraphs, or sections with AI-generated alternatives that maintain context and flow.</p>
+            </div>
+            <div class="bg-card rounded-lg border border-border p-6 text-center">
+                <div class="w-12 h-12 bg-accent/10 text-accent rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-highlighter text-xl"></i>
+                </div>
+                <h4 class="font-medium text-foreground mb-2">Intelligent Highlighting</h4>
+                <p class="text-sm text-muted-foreground">Automatically highlight important concepts, findings, or specific terms throughout your document.</p>
+            </div>
+            <div class="bg-card rounded-lg border border-border p-6 text-center">
+                <div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-shield-alt text-xl"></i>
+                </div>
+                <h4 class="font-medium text-foreground mb-2">AI Detection Protection</h4>
+                <p class="text-sm text-muted-foreground">Built-in humanization ensures your edited content maintains a natural, human-written feel.</p>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: FeaturesGrid -->
+    </main>
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-card border-t border-border mt-16">
+        <div class="max-w-6xl mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-center md:text-left mb-4 md:mb-0">
+                    <p class="text-muted-foreground text-sm">
+                        © 2024 AI PDF Editor. Built with React, Flask, and Gemini AI.
+                    </p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">Privacy Policy</a>
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">Terms of Service</a>
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors text-sm">API Documentation</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // TODO: Implement file upload functionality
+            // TODO: Implement drag and drop handlers
+            // TODO: Integrate with Gemini API for text processing
+            // TODO: Implement PDF parsing and modification
+            // TODO: Add progress tracking and status updates
+            // TODO: Handle file validation and error states
+            // TODO: Implement download functionality
+            
+            // Basic UI interactions for demonstration
+            const uploadArea = document.querySelector('[data-implementation*="drag-and-drop"]');
+            const fileInput = document.querySelector('input[type="file"]');
+            const processButton = document.querySelector('[data-event="click:processDocument"]');
+            
+            if (uploadArea && fileInput) {
+                uploadArea.addEventListener('click', () => {
+                    fileInput.click();
+                });
+
+                // Visual feedback for drag and drop
+                uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.add('border-primary', 'bg-primary/5');
+                });
+
+                uploadArea.addEventListener('dragleave', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.remove('border-primary', 'bg-primary/5');
+                });
+            }
+
+            // Example filling functionality
+            const exampleButtons = document.querySelectorAll('[data-event="click:fillExample"]');
+            const promptTextarea = document.querySelector('textarea');
+            
+            if (exampleButtons && promptTextarea) {
+                exampleButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const exampleText = button.querySelector('span').textContent.replace(/"/g, '');
+                        promptTextarea.value = exampleText;
+                        promptTextarea.focus();
+                    });
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
