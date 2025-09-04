@@ -51,7 +51,7 @@ export class MemStorage implements IStorage {
       status: jobData.status,
       humanizeText: jobData.humanizeText ?? true,
       preserveFormatting: jobData.preserveFormatting ?? false,
-      appliedChanges: [],
+      appliedChanges: null,
       outputFileName: null,
       createdAt: new Date(),
       completedAt: null,
@@ -71,7 +71,6 @@ export class MemStorage implements IStorage {
     const updatedJob: PdfProcessingJob = {
       ...existingJob,
       ...updates,
-      appliedChanges: updates.appliedChanges !== undefined ? updates.appliedChanges : existingJob.appliedChanges,
     };
 
     this.pdfJobs.set(id, updatedJob);
